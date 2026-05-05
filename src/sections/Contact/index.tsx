@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { useScrollAnimation, FADE_UP, STAGGER } from '@/hooks/useScrollAnimation'
@@ -18,9 +18,29 @@ const INQUIRY_TYPES = ['개인수강', '기업출강', '공동기획'] as const
 export default function Contact() {
   const [ref, controls] = useScrollAnimation()
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const { register, handleSubmit, formState: { errors }, reset, watch } = useForm<FormData>({
+  const { register, handleSubmit, formState: { errors }, reset, watch, setValue } = useForm<FormData>({
     defaultValues: { inquiry_type: '개인수강' }
   })
+
+  // 폼 입력 변경 시 성공/에러 메시지 초기화 — 새 문의 작성 시 이전 메시지 제거
+  useEffect(() => {
+    const { unsubscribe } = watch(() => {
+      if (status === 'success' || status === 'error') setStatus('idle')
+    })
+    return unsubscribe
+  }, [watch, status])
+
+  // 강의 상세 페이지에서 "유사 강의 문의" 버튼으로 진입 시 메시지 프리필
+  useEffect(() => {
+    const raw = sessionStorage.getItem('contactPrefill')
+    if (!raw) return
+    try {
+      const prefill = JSON.parse(raw) as { inquiry_type: FormData['inquiry_type']; message: string }
+      setValue('inquiry_type', prefill.inquiry_type)
+      setValue('message', prefill.message)
+      sessionStorage.removeItem('contactPrefill')
+    } catch { /* invalid JSON 무시 */ }
+  }, [setValue])
 
   const onSubmit = async (data: FormData) => {
     setStatus('loading')
