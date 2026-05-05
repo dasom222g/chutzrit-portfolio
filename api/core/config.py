@@ -43,6 +43,7 @@ class Settings(BaseSettings):
         env_file=("../.env", ".env"),  # 프로젝트 루트 .env 우선, 없으면 현재 디렉토리
         env_file_encoding="utf-8",
         case_sensitive=False,
+        extra="ignore",  # VITE_* 등 미정의 변수 무시
     )
 
 
