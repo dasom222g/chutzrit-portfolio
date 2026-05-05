@@ -23,6 +23,20 @@ export default function LectureDetail() {
   const navigate = useNavigate()
   const lecture = getLectureBySlug(slug ?? '')
 
+  /** 유사 강의 문의 — Contact 섹션으로 이동하며 해당 강의 템플릿 메시지 프리필 */
+  function handleContactClick() {
+    if (!lecture) return
+    sessionStorage.setItem('contactPrefill', JSON.stringify({
+      inquiry_type: lecture.isCorporate ? '기업출강' : '개인수강',
+      message: `안녕하세요!\n"${lecture.title}" 강의와 유사한 커리큘럼으로 강의 요청드립니다.\n\n[요청 내용을 자유롭게 작성해주세요]`,
+    }))
+    navigate('/')
+    // 메인 페이지 렌더 후 contact 섹션으로 스크롤
+    setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+    }, 100)
+  }
+
   // 존재하지 않는 강의 → 메인으로
   if (!lecture || !lecture.detail) {
     navigate('/', { replace: true })
@@ -203,9 +217,9 @@ export default function LectureDetail() {
               <p className="text-text-muted mb-8">
                 이와 유사한 커리큘럼의 기업 출강 또는 단체 강의를 원하신다면 문의해주세요.
               </p>
-              <a href="/#contact" className="btn-primary inline-block">
+              <button onClick={handleContactClick} className="btn-primary inline-block">
                 강의 문의하기
-              </a>
+              </button>
             </motion.div>
           </div>
         </section>
