@@ -31,7 +31,7 @@ export default function About() {
               </motion.p>
 
               <motion.p variants={FADE_UP} className="text-text-muted leading-relaxed">
-                2024년부터 AI/LLM 전문 강사로 전향하여 멀티캠퍼스, 오즈코딩스쿨, 갭스랩 등과 협력하며
+                2024년부터 AI/LLM 전문 강사로 전향하여 멀티캠퍼스, 오즈코딩스쿨, 콥스랩 등과 협력하며
                 온라인 수강생 250,000명+을 배출했습니다.
               </motion.p>
 

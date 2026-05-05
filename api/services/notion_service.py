@@ -16,7 +16,7 @@ MOCK_LECTURES: list[Lecture] = [
             period="2025.07~2025.11", description="Python/기초 · FastAPI 기반 AI 서버 설계·구현, GitHub 데이터 크롤링 AI 파이프라인 구축.", order=5),
     Lecture(id="6", title="AI 텍스케어 초격차 캠프", platform="오즈코딩스쿨",
             period="2025.11~2026.01", description="Pandas로 텍스케어 데이터 전처리 및 분석, AI 모델링을 위한 수치·통계 시각화 실습.", order=6),
-    Lecture(id="7", title="삼성전자 맞춤형 RAG 기초/심화", platform="갭스랩",
+    Lecture(id="7", title="삼성전자 맞춤형 RAG 기초/심화", platform="콥스랩",
             period="2026.04", description="Naive RAG부터 Agentic RAG까지 단계별 구현, LangGraph 기반 자가 검증 루프 설계.", order=7),
     Lecture(id="8", title="개발 부트캠프 (HTML/CSS/JS/React/Firebase)", platform="오즈코딩스쿨",
             period="2024.08~2024.10", hours="116H", description="MVP 웹서비스 개발 부트캠프.", order=8),
