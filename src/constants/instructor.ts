@@ -1,0 +1,25 @@
+export const INSTRUCTOR = {
+  name: '후츠릿',
+  email: 'chutzrit@gmail.com',
+  youtube: '@chutzrit',
+  youtubeUrl: 'https://www.youtube.com/@chutzrit',
+  philosophy: '남들이 어려워하는 기술로 대중이 원하는 결과물을 가장 쉽게 만들어내는 강사',
+  tagline: '8년차 실무 개발자 & AI 교육 전문가',
+  stats: {
+    onlineStudents: '250,000',
+    offlineStudents: '400',
+    onlineHours: '15,000',
+    offlineHours: '630',
+  },
+  tags: ['#LLM', '#AI에이전트', '#LangGraph', '#RAG', '#풀스택', '#React', '#Python', '#FastAPI', '#바이브코딩'],
+  career: [
+    { period: '2024.02~현재', company: '프리랜서 강사', role: '본·오프라인 AI/풀스택 웹 개발 교육' },
+    { period: '2023.10~2024.02', company: '오투유엑스', role: '우리은행 플랫폼 구축 (React, Storybook)' },
+    { period: '2022.08~2022.11', company: '쉐어아트', role: 'NFT SNS 웹서비스 프론트엔드 (React, Solidity)' },
+    { period: '2021.05~2022.08', company: 'Onion Software', role: 'AI 데이터 센터 인프라 시스템 개발' },
+    { period: '2019.04~2021.04', company: '유아이랩', role: 'React/Vue.js 프론트엔드 개발' },
+  ],
+  education: '동서울대학교 패션디자인 (2010.03~2012.02)',
+  certificate: '정보처리기사 (2020.11.12)',
+  partners: ['Udemy', '멀티캠퍼스', '오즈코딩스쿨', '콥스랩', '한국취업센터'],
+}
